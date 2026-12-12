@@ -161,7 +161,11 @@ type NodeIconProps = {
 const NodeIcon = ({ step, active }: NodeIconProps) => {
   const Icon = step.icon
   return (
-    <span className="relative">
+    // Must be a real block box sized to the icon: an inline `relative` span
+    // wrapping the flex icon makes the motif's containing block engine-
+    // dependent, and WebKit (Safari) resolves `top/left-1/2` against an empty
+    // fragment at the icon's top-left corner, throwing the rings off-centre.
+    <span className="relative block size-14 shrink-0">
       <span className="pointer-events-none absolute top-1/2 left-1/2 size-28 -translate-x-1/2 -translate-y-1/2 md:size-48">
         <span
           className="step-motif block size-full text-muted-foreground transition-[color,opacity] duration-500"
